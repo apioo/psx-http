@@ -33,8 +33,31 @@ class MessageEvent
     public function __construct(
         public string $data,
         public ?string $event,
-        public ?string $id,
-        public ?int $retry,
+        public ?string $id = null,
+        public ?int $retry = null,
     ) {
+    }
+
+    public function toString(): string
+    {
+        $message = '';
+
+        if ($this->event !== null) {
+            $message .= 'event: ' . $this->event . "\n";
+        }
+
+        $message .= 'data: ' . $this->data . "\n";
+
+        if ($this->id !== null) {
+            $message .= 'id: ' . $this->id . "\n";
+        }
+
+        if ($this->retry !== null) {
+            $message .= 'retry: ' . $this->retry . "\n";
+        }
+
+        $message .= "\n";
+
+        return $message;
     }
 }
